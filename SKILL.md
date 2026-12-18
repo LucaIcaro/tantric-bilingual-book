@@ -76,6 +76,23 @@ python3 scripts/audit_source.py --manifest edition.json
 The audit prints chapters, character counts, verse numbers, missing numbers,
 colophons, and warns if the manifest scope does not match the source.
 
+### OCR from a scan (DharmaMitra)
+
+If you only have a scanned PDF, OCR it first with the bundled wrapper:
+
+```bash
+python3 -m venv .venv-ocr
+.venv-ocr/bin/pip install -r scripts/requirements-ocr.txt
+.venv-ocr/bin/python scripts/mitra_ocr.py scan.pdf -o work/scan-ocr.txt --devanagari
+python3 scripts/split_ocr_chapters.py --input work/scan-ocr.txt \
+  --out-dir work/chapters --pages "1:18-55,2:56-77"
+```
+
+It handles the API limits (max 20 pages per request, one job at a time),
+supports `--range`, `--combine` and transliteration, and writes
+`END_OF_PAGE_NNN` markers. See `references/dharmamitra_ocr.md`. The PDF is
+uploaded to the remote DharmaMitra service.
+
 ---
 
 ## 1. Plan and batch
@@ -287,4 +304,5 @@ Reference documents:
 - `references/review_prompt_it.md`, `review_prompt_en.md` — review prompts.
 - `references/apparatus_and_index.md` — apparatus, index, volume scope.
 - `references/cost_profiles.md` — profiles, budgets, routing.
+- `references/dharmamitra_ocr.md` — OCR a scan with the DharmaMitra wrapper.
 - `references/case_netra_vol1.md` — worked example.

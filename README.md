@@ -9,6 +9,9 @@ Typst.
 
 - **Source audit first.** Inventories chapters, verses, colophons, page offset
   and — critically — the edition’s total chapter count and volume split.
+- **OCR from a scan.** Bundled DharmaMitra wrapper (`mitra_ocr.py`) with
+  chunking, resume/range, transliteration and page-marked output, plus a
+  chapter splitter.
 - **Chapter as the unit of work.** Normalized JSON per chapter, with `mula`,
   `mangala`, `uddyota`, `rubric` and `variant` units.
 - **Cost profiles.** `economy`, `standard` and `thorough`; cheap translation
@@ -40,6 +43,9 @@ tantric-bilingual-book/
 │   ├── cost_ledger.py           # actual usage and recalibration
 │   ├── estimate_cost.py         # pre-flight estimate
 │   ├── clean_ocr.py             # OCR helper
+│   ├── mitra_ocr.py             # DharmaMitra OCR wrapper
+│   ├── split_ocr_chapters.py    # page-marked OCR → chapter files
+│   ├── requirements-ocr.txt     # pypdf + requests for OCR
 │   └── smart_router.py          # optional cost router
 ├── templates/
 │   ├── template_combined_a5.typ # data-driven facing-page template
@@ -52,6 +58,7 @@ tantric-bilingual-book/
     ├── review_prompt_en.md
     ├── apparatus_and_index.md
     ├── cost_profiles.md
+    ├── dharmamitra_ocr.md
     ├── case_netra_vol1.md
     ├── trika_kashmir_glossary.md
     └── indic_vernacular_tantra.md
@@ -60,6 +67,13 @@ tantric-bilingual-book/
 ## Quick start
 
 ```bash
+# 0. if you only have a scan, OCR it first
+python3 -m venv .venv-ocr
+.venv-ocr/bin/pip install -r scripts/requirements-ocr.txt
+.venv-ocr/bin/python scripts/mitra_ocr.py scan.pdf -o work/scan-ocr.txt --devanagari
+python3 scripts/split_ocr_chapters.py --input work/scan-ocr.txt \
+  --out-dir work/chapters --pages "1:18-55,2:56-77"
+
 # 1. describe the edition
 cp templates/edition.example.json edition.json
 python3 scripts/audit_source.py --manifest edition.json

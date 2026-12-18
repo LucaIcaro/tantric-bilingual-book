@@ -5,6 +5,8 @@ is ticked or an explicit exception is written in the QA report.
 
 ## Phase 0 — Source audit
 
+- [ ] If only a scan exists: OCR with `scripts/mitra_ocr.py`, split with
+      `scripts/split_ocr_chapters.py`, spot-check pages against the scan.
 - [ ] `edition.json` exists and validates.
 - [ ] Chapter files match the manifest; character counts recorded.
 - [ ] Verse numbers inventoried; missing/duplicated numbers listed.
