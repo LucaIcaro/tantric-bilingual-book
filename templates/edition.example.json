@@ -1,0 +1,62 @@
+{
+  "title": "Netra Tantra",
+  "subtitle": "with Kṣemarāja's Uddyota",
+  "edition": "KSTS XLVI",
+  "scope": {"volume": "I", "chapters": [1, 15], "total_chapters": 22},
+  "structure": {
+    "chapter_word": "adhikāra",
+    "commentary": "Uddyota",
+    "unit_types": ["mangala", "mula", "uddyota", "rubric", "variant"]
+  },
+  "source": {
+    "ocr_dir": "work/chapters",
+    "chapter_glob": "ch*.txt",
+    "scan": "source/scan.pdf",
+    "page_offset": 18
+  },
+  "language": {
+    "source": "sa-IAST",
+    "target": "it",
+    "glossary": "references/trika_kashmir_glossary.md"
+  },
+  "quality": {"profile": "standard", "review": "all_chapters"},
+  "budget": {"cap": 5.0, "currency": "USD"},
+  "models": {
+    "translate_fast": "deepseek/deepseek-flash",
+    "translate_dense": "deepseek/deepseek-v4-pro",
+    "review": "google/gemini-3.1-pro-preview"
+  },
+  "layout": {
+    "trim": "a5",
+    "page_budget_pt": 495,
+    "split_types": ["uddyota"],
+    "verso_label": "IAST",
+    "recto_label": "Traduzione italiana"
+  },
+  "book": {
+    "series": "KASHMIR SERIES OF TEXTS AND STUDIES · XLVI",
+    "volume": "Volume I",
+    "chapters_label": "Capitoli I–XV",
+    "chapter_names": "prathamaḥ · dvitīyaḥ · … · pañcadaśaḥ",
+    "source_note": "Testo sanscrito secondo l'edizione KSTS XLVI (1926).",
+    "colophon": "Testo sanscrito secondo l'edizione KSTS XLVI. Traduzione e composizione per la presente edizione.",
+    "colophon_final": "Fine del Volume I · Capitoli I–XV",
+    "index_title": "Indice dei capitoli",
+    "index_subtitle": "Netra Tantra con l'Uddyota di Kṣemarāja — Volume I",
+    "apparatus_title": "Discrepanze fra OCR ed edizione",
+    "apparatus_intro": "Le tavole registrano le correzioni introdotte e verificate sul testo.",
+    "apparatus_note": "Restano dubbi i passi lacunosi elencati nel rapporto di QA."
+  },
+  "index_per_page": 5,
+  "index": [
+    {"num": "I", "title_sa": "prathamaḥ paṭalaḥ", "desc": "L'apertura del tantra: la Dea interroga Śiva e il Signore proclama la grandezza dell'Occhio.", "page": "3"}
+  ],
+  "apparatus": [
+    {"title": "Capitolo I", "subtitle": "prathamaḥ paṭalaḥ",
+     "rows": [["prathamaḥ paṭhalaḥ", "prathamaḥ paṭalaḥ", "testatina"]]}
+  ],
+  "chapters": [
+    {"number": 1, "title_sa": "prathamaḥ paṭalaḥ", "title_it": "Capitolo I",
+     "subtitle_it": "", "ocr": "work/chapters/ch01.txt"}
+  ]
+}
